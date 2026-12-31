@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <FindDependenciesOfExternallyResolvedReferences>false</FindDependenciesOfExternallyResolvedReferences>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>NuclearOption.TVGuidance</AssemblyName>
+    <Version>0.6.3</Version>
+    <GameDir Condition="'$(GameDir)' == ''">$(NUCLEAR_OPTION_DIR)</GameDir>
+    <Managed>$(GameDir)\NuclearOption_Data\Managed</Managed>
+    <EngineDir Condition="'$(EngineDir)' == ''">$(Managed)</EngineDir>
+    <DefineConstants Condition="'$(Unity6)' == 'true'">$(DefineConstants);UNITY_6000_0_OR_NEWER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/spleen-8x16.atlas" LogicalName="Spleen.8x16.atlas" />
+    <EmbeddedResource Include="Assets/spleen-12x24.atlas" LogicalName="Spleen.12x24.atlas" />
+    <EmbeddedResource Include="Assets/spleen-16x32.atlas" LogicalName="Spleen.16x32.atlas" />
+    <EmbeddedResource Include="Assets/Spleen-LICENSE.txt" LogicalName="Spleen.License" />
+    <Compile Include="*.cs" />
+    <EmbeddedResource Include="obj/ThermalD3D11.dll" LogicalName="Thermal.Native" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.dll;$(GameDir)\BepInEx\core\0Harmony.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="$(Managed)\Assembly-CSharp.dll;$(Managed)\Mirage.dll;$(Managed)\Rewired_Core.dll;$(EngineDir)\UnityEngine.dll;$(EngineDir)\UnityEngine.CoreModule.dll;$(EngineDir)\UnityEngine.PhysicsModule.dll;$(EngineDir)\UnityEngine.TerrainModule.dll;$(EngineDir)\UnityEngine.ParticleSystemModule.dll;$(EngineDir)\UnityEngine.IMGUIModule.dll;$(EngineDir)\UnityEngine.UIModule.dll;$(EngineDir)\UnityEngine.UI.dll;$(EngineDir)\UnityEngine.InputLegacyModule.dll;$(EngineDir)\UnityEngine.TextRenderingModule.dll;$(EngineDir)\Unity.RenderPipelines.Core.Runtime.dll;$(EngineDir)\Unity.RenderPipelines.Universal.Runtime.dll" Private="false" ExternallyResolved="true" />
+  </ItemGroup>
+  <Target Name="BuildNativeRenderer" BeforeTargets="PrepareForBuild">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\Native.bat&quot; &quot;$(MSBuildProjectDirectory)\obj&quot;" />
+  </Target>
+</Project>
+
+

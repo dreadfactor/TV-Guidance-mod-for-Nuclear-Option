@@ -1,0 +1,5 @@
+*.pdb
+*.deps.json
+
+/DOIO-NuclearOption/
+/NuclearOption.TVGuidance.dll
